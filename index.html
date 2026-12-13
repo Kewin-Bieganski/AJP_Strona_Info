@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101126">
+  <title>Autor index: 123456 — Kosmiczny Łowca</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101126;
+      --panel: rgba(25, 27, 58, 0.88);
+      --text: #f5f4ff;
+      --muted: #b8b9d8;
+      --purple: #a78bfa;
+      --pink: #ff78bd;
+      --cyan: #70e1ff;
+      --gold: #ffe27a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(113, 78, 200, 0.24), transparent 35%),
+        radial-gradient(ellipse at 85% 70%, rgba(46, 139, 180, 0.18), transparent 35%),
+        var(--bg);
+    }
+
+    .ribbon {
+      padding: 12px 20px;
+      color: #151024;
+      text-align: center;
+      font-size: 0.94rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--gold), var(--pink), var(--purple), var(--cyan));
+    }
+
+    .page {
+      width: min(100% - 32px, 980px);
+      margin: 0 auto;
+      padding: 52px 0;
+    }
+
+    header {
+      margin-bottom: 34px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0;
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      background: linear-gradient(90deg, #fff, #c6a9ff, #70e1ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      max-width: 640px;
+      margin: 16px auto 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .game-card {
+      overflow: hidden;
+      border: 1px solid rgba(196, 180, 255, 0.2);
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(12px);
+    }
+
+    .game-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat {
+      min-width: 105px;
+      padding: 9px 13px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 2px;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      color: #16112b;
+      background: linear-gradient(100deg, var(--gold), var(--pink));
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 150ms ease, filter 150ms ease;
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    button:focus-visible,
+    .target:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 4px;
+    }
+
+    .arena {
+      position: relative;
+      min-height: 370px;
+      overflow: hidden;
+      margin: 20px;
+      border: 1px solid rgba(112, 225, 255, 0.22);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(112, 225, 255, 0.09), transparent 35%),
+        radial-gradient(circle at 20% 25%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 75% 68%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 85% 22%, #fff 0 1px, transparent 2px),
+        linear-gradient(145deg, #171735, #101426 70%);
+      background-size: auto, 130px 110px, 170px 140px, 200px 160px, auto;
+    }
+
+    .arena-message {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      padding: 20px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .arena-message h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+    }
+
+    .arena-message p {
+      max-width: 400px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .target {
+      position: absolute;
+      display: none;
+      width: 58px;
+      height: 58px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      color: white;
+      font-size: 1.75rem;
+      background: radial-gradient(circle at 35% 30%, #fff8b5, #ffb432 42%, #ff5eaa 78%);
+      box-shadow: 0 0 24px rgba(255, 177, 63, 0.72);
+      cursor: pointer;
+      animation: twinkle 800ms ease-in-out infinite alternate;
+    }
+
+    .target.show {
+      display: grid;
+      place-items: center;
+    }
+
+    @keyframes twinkle {
+      from { transform: scale(0.92) rotate(-8deg); }
+      to { transform: scale(1.08) rotate(8deg); }
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .detail {
+      padding: 18px;
+      border: 1px solid rgba(196, 180, 255, 0.16);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .detail span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .detail strong {
+      font-size: 1.05rem;
+    }
+
+    .note {
+      margin: 14px 2px 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      padding: 28px 0 8px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 650px) {
+      .page { padding-top: 36px; }
+      .details { grid-template-columns: 1fr; }
+      .arena { min-height: 320px; margin: 14px; }
+      .game-top { padding: 16px; }
+      .stats { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ribbon">
+    ✨ Szacunkowy koszt wygenerowania strony: 0,01 zł
+    &nbsp;•&nbsp; energia: 0,0001 kWh
+    &nbsp;•&nbsp; woda: 0,001 l
+    &nbsp;•&nbsp; model: gpt-6-luna
+  </div>
+
+  <main class="page">
+    <header>
+      <div class="eyebrow">Mini-gra • kosmiczna przygoda</div>
+      <h1>Autor index: 123456</h1>
+      <p class="subtitle">
+        Kosmos jest pełen świecących skarbów. Złap jak najwięcej gwiazd,
+        zanim skończy się czas — pobij swój rekord!
+      </p>
+    </header>
+
+    <section class="game-card" aria-label="Gra Kosmiczny Łowca">
+      <div class="game-top">
+        <div class="stats">
+          <div class="stat">Punkty<strong id="score">0</strong></div>
+          <div class="stat">Czas<strong><span id="time">20</span> s</strong></div>
+          <div class="stat">Rekord<strong id="best">0</strong></div>
+        </div>
+        <button id="startButton" type="button">Zagraj teraz</button>
+      </div>
+
+      <div class="arena" id="arena" aria-label="Pole gry">
+        <div class="arena-message" id="message">
+          <div>
+            <h2>Gotowy na kosmiczny połów?</h2>
+            <p>Naciśnij „Zagraj teraz”, a potem klikaj gwiazdy, które pojawią się na planszy.</p>
+          </div>
+        </div>
+        <button class="target" id="target" type="button" aria-label="Złap gwiazdę">★</button>
+      </div>
+    </section>
+
+    <section class="details" aria-label="Informacje o stronie">
+      <div class="detail">
+        <span>Twój cel</span>
+        <strong>Złap jak najwięcej gwiazd</strong>
+      </div>
+      <div class="detail">
+        <span>Jak grać</span>
+        <strong>Kliknij gwiazdę, gdy ją zobaczysz</strong>
+      </div>
+      <div class="detail">
+        <span>Model użyty do wygenerowania</span>
+        <strong>gpt-6-luna</strong>
+      </div>
+    </section>
+
+    <p class="note">
+      Koszt, energia i woda w górnej wstążce to przykładowe szacunki, a nie
+      zmierzone wartości tej konkretnej odpowiedzi. Rzeczywiste zużycie zależy
+      m.in. od infrastruktury, długości promptu i sposobu obliczeń.
+    </p>
+
+    <footer>Powodzenia, kosmiczny łowco! 🌠</footer>
+  </main>
+
+  <script>
+    const arena = document.getElementById("arena");
+    const target = document.getElementById("target");
+    const startButton = document.getElementById("startButton");
+    const scoreElement = document.getElementById("score");
+    const timeElement = document.getElementById("time");
+    const bestElement = document.getElementById("best");
+    const message = document.getElementById("message");
+
+    let score = 0;
+    let timeLeft = 20;
+    let timer = null;
+    let playing = false;
+
+    let best = Number(localStorage.getItem("kosmicznyL捕caBest") || 0);
+    // Osobny, czytelny klucz do zapisywania rekordu:
+    best = Number(localStorage.getItem("kosmicznyLowcaBest") || 0);
+    bestElement.textContent = best;
+
+    function moveTarget() {
+      const maxX = arena.clientWidth - target.offsetWidth;
+      const maxY = arena.clientHeight - target.offsetHeight;
+
+      target.style.left = `${Math.random() * Math.max(0, maxX)}px`;
+      target.style.top = `${Math.random() * Math.max(0, maxY)}px`;
+    }
+
+    function endGame() {
+      playing = false;
+      clearInterval(timer);
+      target.classList.remove("show");
+      message.style.display = "grid";
+      message.innerHTML = `
+        <div>
+          <h2>Koniec misji! 🚀</h2>
+          <p>Zdobyte punkty: <strong>${score}</strong>. Naciśnij przycisk, by spróbować ponownie.</p>
+        </div>
+      `;
+      startButton.textContent = "Zagraj ponownie";
+    }
+
+    function startGame() {
+      clearInterval(timer);
+      score = 0;
+      timeLeft = 20;
+      playing = true;
+
+      scoreElement.textContent = score;
+      timeElement.textContent = timeLeft;
+      message.style.display = "none";
+      startButton.textContent = "Gra trwa…";
+      target.classList.add("show");
+      moveTarget();
+
+      timer = setInterval(() => {
+        timeLeft -= 1;
+        timeElement.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    target.addEventListener("click", () => {
+      if (!playing) return;
+
+      score += 1;
+      scoreElement.textContent = score;
+
+      if (score > best) {
+        best = score;
+        bestElement.textContent = best;
+        localStorage.setItem("kosmicznyLowcaBest", String(best));
+      }
+
+      moveTarget();
+    });
+
+    startButton.addEventListener("click", startGame);
+
+    window.addEventListener("resize", () => {
+      if (playing) moveTarget();
+    });
+  </script>
+</body>
+</html>
